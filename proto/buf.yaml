@@ -1,6 +1,9 @@
 version: v1
 name: buf.build/streamingfast/firehose-acme
 
+deps:
+  - buf.build/streamingfast/firehose
+
 lint:
   use:
     - DEFAULT

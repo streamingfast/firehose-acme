@@ -1,2 +1,2 @@
-generate.sh - Wed Dec 31 00:11:09 EST 2025 - maoueh
-streamingfast/firehose-acme/proto revision: f26510c
+generate.sh - Sat Dec 19 10:28:22 EST 2026 - maoueh
+streamingfast/firehose-acme/proto revision: e31a02c
