@@ -15,35 +15,15 @@
 
 ROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && cd .. && pwd )"
 
-# Protobuf definitions
-PROTO_ACME=${2:-"$ROOT/proto"}
-
 function main() {
   checks
 
   set -e
-  cd "$ROOT/pb" &> /dev/null
+  # Resolves `firehose/options.proto` through the `buf.build/streamingfast/firehose` dependency of `proto/buf.yaml`
+  (cd "$ROOT/proto" && buf generate)
 
-  generate "sf/acme/type/v1/type.proto"
-
-  echo "generate.sh - `date` - `whoami`" > ./last_generate.txt
-  echo "streamingfast/firehose-acme/proto revision: `GIT_DIR=$ROOT/.git git log -n 1 --pretty=format:%h -- proto`" >> ./last_generate.txt
-}
-
-# usage:
-# - generate <protoPath>
-# - generate <protoBasePath/> [<file.proto> ...]
-function generate() {
-    base=""
-    if [[ "$#" -gt 1 ]]; then
-      base="$1"; shift
-    fi
-
-    for file in "$@"; do
-      protoc -I$PROTO_ACME \
-        --go_out=. --go_opt=paths=source_relative \
-         $base$file
-    done
+  echo "generate.sh - `date` - `whoami`" > "$ROOT/pb/last_generate.txt"
+  echo "streamingfast/firehose-acme/proto revision: `GIT_DIR=$ROOT/.git git log -n 1 --pretty=format:%h -- proto`" >> "$ROOT/pb/last_generate.txt"
 }
 
 function checks() {

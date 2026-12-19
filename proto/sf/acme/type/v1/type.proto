@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package sf.acme.type.v1;
 
+import "firehose/options.proto";
+
 option go_package = "github.com/streamingfast/firehose-acme/pb/sf/acme/type/v1;pbacme";
 
 message BlockHeader {
@@ -15,8 +17,10 @@ message BlockHeader {
 }
 
 message Block {
+  option (firehose.block) = true;
+
   BlockHeader header = 1;
-  repeated Transaction transactions = 2;
+  repeated Transaction transactions = 2 [(firehose.transactions) = true];
 }
 
 message Transaction {
@@ -28,12 +32,13 @@ message Transaction {
   BigInt amount = 5;
   BigInt fee = 6;
   bool success = 7;
-  repeated Event events = 8;
+  repeated Event events = 8 [(firehose.element) = "event"];
+  uint64 gas_used = 10 [(firehose.quantity) = "gas"];
 }
 
 message Event {
   string type = 1;
-  repeated Attribute attributes = 2;
+  repeated Attribute attributes = 2 [(firehose.element) = "attribute"];
 }
 
 message Attribute {

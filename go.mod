@@ -4,6 +4,7 @@ go 1.24.2
 
 require (
 	github.com/streamingfast/firehose-core v1.10.2-0.20250718201602-17c6c2c33e2c
+	github.com/streamingfast/pbgo v0.0.6-0.20261214205942-c84a39aabfa5
 	google.golang.org/protobuf v1.36.6
 )
 
@@ -128,7 +129,6 @@ require (
 	github.com/streamingfast/firehose-networks v0.2.0 // indirect
 	github.com/streamingfast/logging v0.0.0-20230608130331-f22c91403091 // indirect
 	github.com/streamingfast/opaque v0.0.0-20210811180740-0c01d37ea308 // indirect
-	github.com/streamingfast/pbgo v0.0.6-0.20250114182320-0b43084f4000 // indirect
 	github.com/streamingfast/sf-tracing v0.0.0-20240430173521-888827872b90 // indirect
 	github.com/streamingfast/shutter v1.5.0 // indirect
 	github.com/streamingfast/substreams v1.15.9-0.20250704192321-19ee3ca8adbf // indirect
